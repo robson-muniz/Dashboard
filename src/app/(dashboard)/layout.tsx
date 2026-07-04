@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/store/auth.store";
+import { useEffect } from "react";
+
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
-import { useUIStore } from "@/store/ui.store";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth.store";
+import { useUIStore } from "@/store/ui.store";
 
 export default function DashboardLayout({
   children,
@@ -33,7 +34,7 @@ export default function DashboardLayout({
       <div
         className={cn(
           "flex min-w-0 flex-1 flex-col transition-all duration-300",
-          sidebarOpen ? "lg:ml-60" : "lg:ml-16"
+          sidebarOpen ? "lg:ml-60" : "lg:ml-16",
         )}
       >
         <Topbar />

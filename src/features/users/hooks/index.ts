@@ -2,10 +2,11 @@
 // Users Feature Hooks — TanStack Query wrappers over usersService
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { usersService } from "@/services/users.service";
-import { queryKeys } from "@/lib/query-client";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+
+import { queryKeys } from "@/lib/query-client";
+import { usersService } from "@/services/users.service";
 import type { CreateUserPayload, UpdateUserPayload } from "@/types";
 import type { UserListParams } from "@/types/api";
 
@@ -30,7 +31,7 @@ export function useCreateUser() {
   return useMutation({
     mutationFn: (payload: CreateUserPayload) => usersService.create(payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() });
       toast.success("User created successfully");
     },
     onError: (error: Error) => {
@@ -46,10 +47,10 @@ export function useUpdateUser() {
     mutationFn: ({ id, payload }: { id: string; payload: UpdateUserPayload }) =>
       usersService.update(id, payload),
     onSuccess: (updatedUser) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() });
       queryClient.setQueryData(
         queryKeys.users.detail(updatedUser.id),
-        updatedUser
+        updatedUser,
       );
       toast.success("User updated successfully");
     },
@@ -65,7 +66,7 @@ export function useDeleteUser() {
   return useMutation({
     mutationFn: (id: string) => usersService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.users.lists() });
       toast.success("User deleted successfully");
     },
     onError: (error: Error) => {

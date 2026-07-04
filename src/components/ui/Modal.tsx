@@ -1,8 +1,10 @@
 "use client";
 
-import * as React from "react";
 import { X } from "lucide-react";
+import * as React from "react";
+
 import { cn } from "@/lib/utils";
+
 import { Button } from "./Button";
 
 interface ModalProps {
@@ -58,7 +60,7 @@ export function Modal({
         className={cn(
           "relative z-10 w-full rounded-2xl border border-slate-700/60 bg-slate-900 shadow-2xl",
           "animate-in fade-in zoom-in-95 duration-200",
-          sizeClasses[size]
+          sizeClasses[size],
         )}
       >
         {/* Header */}

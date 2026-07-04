@@ -1,5 +1,6 @@
-import { cn } from "@/lib/utils";
 import React from "react";
+
+import { cn } from "@/lib/utils";
 
 interface TableProps {
   children: React.ReactNode;
@@ -22,7 +23,12 @@ interface TableCellProps {
 
 export function Table({ children, className }: TableProps) {
   return (
-    <div className={cn("w-full overflow-x-auto rounded-xl border border-slate-800", className)}>
+    <div
+      className={cn(
+        "w-full overflow-x-auto rounded-xl border border-slate-800",
+        className,
+      )}
+    >
       <table className="min-w-full text-sm">{children}</table>
     </div>
   );
@@ -35,7 +41,7 @@ export function TableHead({ columns }: TableHeadProps) {
         {columns.map((col) => (
           <th
             key={col}
-            className="whitespace-nowrap px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-400"
+            className="px-4 py-3 text-left text-xs font-medium tracking-wider whitespace-nowrap text-slate-400 uppercase"
           >
             {col}
           </th>
@@ -67,7 +73,7 @@ export function TableRow({
       className={cn(
         "transition-colors duration-100",
         onClick && "cursor-pointer hover:bg-slate-800/60",
-        className
+        className,
       )}
       onClick={onClick}
     >
@@ -79,7 +85,7 @@ export function TableRow({
 export function TableCell({ children, className, colSpan }: TableCellProps) {
   return (
     <td
-      className={cn("whitespace-nowrap px-4 py-3 text-slate-300", className)}
+      className={cn("px-4 py-3 whitespace-nowrap text-slate-300", className)}
       colSpan={colSpan}
     >
       {children}

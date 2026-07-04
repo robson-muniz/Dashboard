@@ -1,4 +1,5 @@
 import * as React from "react";
+
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "outline";
@@ -13,11 +14,16 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 shadow-sm",
-  secondary: "bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white/30 border border-white/10",
-  ghost: "text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:ring-slate-500",
-  danger: "bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-500 shadow-sm",
-  outline: "border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:ring-slate-500",
+  primary:
+    "bg-indigo-600 text-white hover:bg-indigo-500 focus-visible:ring-indigo-500 shadow-sm",
+  secondary:
+    "bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white/30 border border-white/10",
+  ghost:
+    "text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:ring-slate-500",
+  danger:
+    "bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-500 shadow-sm",
+  outline:
+    "border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:ring-slate-500",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -42,11 +48,11 @@ export function Button({
     <button
       className={cn(
         "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900",
+        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:outline-none",
         "disabled:pointer-events-none disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],
-        className
+        className,
       )}
       disabled={disabled || loading}
       {...props}

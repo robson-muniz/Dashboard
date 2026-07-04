@@ -2,14 +2,11 @@
 // Users Service — API abstraction layer for user CRUD operations
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { apiDelete, apiGet, apiPatch, apiPost } from "./api-client";
 import { MOCK_USERS } from "@/lib/mock-data";
-import type {
-  CreateUserPayload,
-  UpdateUserPayload,
-  User,
-} from "@/types";
+import type { CreateUserPayload, UpdateUserPayload, User } from "@/types";
 import type { PaginatedResponse, UserListParams } from "@/types/api";
+
+import { apiDelete, apiGet, apiPatch, apiPost } from "./api-client";
 
 // In-memory store (simulates a database)
 let usersStore: User[] = [...MOCK_USERS];
@@ -26,7 +23,7 @@ export const usersService = {
         (u) =>
           u.name.toLowerCase().includes(q) ||
           u.email.toLowerCase().includes(q) ||
-          u.department.toLowerCase().includes(q)
+          u.department.toLowerCase().includes(q),
       );
     }
 
@@ -52,7 +49,13 @@ export const usersService = {
     const start = (params.page - 1) * params.pageSize;
     const data = filtered.slice(start, start + params.pageSize);
 
-    return { data, total, page: params.page, pageSize: params.pageSize, totalPages };
+    return {
+      data,
+      total,
+      page: params.page,
+      pageSize: params.pageSize,
+      totalPages,
+    };
   },
 
   async getById(id: string): Promise<User> {

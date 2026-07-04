@@ -1,15 +1,15 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Lock, Mail, Zap } from "lucide-react";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema, type LoginFormData } from "@/lib/validators";
-import { useAuthStore } from "@/store/auth.store";
-import { Input } from "@/components/ui/Input";
+
 import { Button } from "@/components/ui/Button";
-import { Zap, Lock, Mail } from "lucide-react";
+import { Input } from "@/components/ui/Input";
 import { APP_NAME } from "@/lib/constants";
-import type { Metadata } from "next";
+import { type LoginFormData, loginSchema } from "@/lib/validators";
+import { useAuthStore } from "@/store/auth.store";
 
 export default function LoginPage() {
   const { login, isLoading, error, clearError } = useAuthStore();
@@ -81,27 +81,27 @@ export default function LoginPage() {
         <div className="flex items-center justify-end">
           <button
             type="button"
-            className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+            className="text-xs text-indigo-400 transition-colors hover:text-indigo-300"
           >
             Forgot password?
           </button>
         </div>
 
-        <Button
-          type="submit"
-          className="w-full"
-          loading={isLoading}
-          size="lg"
-        >
+        <Button type="submit" className="w-full" loading={isLoading} size="lg">
           Sign In
         </Button>
       </form>
 
       <p className="mt-6 text-center text-xs text-slate-500">
         By signing in, you agree to our{" "}
-        <span className="text-indigo-400 hover:underline cursor-pointer">Terms of Service</span>
-        {" "}and{" "}
-        <span className="text-indigo-400 hover:underline cursor-pointer">Privacy Policy</span>.
+        <span className="cursor-pointer text-indigo-400 hover:underline">
+          Terms of Service
+        </span>{" "}
+        and{" "}
+        <span className="cursor-pointer text-indigo-400 hover:underline">
+          Privacy Policy
+        </span>
+        .
       </p>
     </div>
   );

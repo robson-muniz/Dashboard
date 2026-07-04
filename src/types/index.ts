@@ -40,7 +40,12 @@ export interface DashboardMetrics {
 
 export interface ActivityItem {
   id: string;
-  type: "user_created" | "user_updated" | "user_deleted" | "login" | "settings_changed";
+  type:
+    | "user_created"
+    | "user_updated"
+    | "user_deleted"
+    | "login"
+    | "settings_changed";
   message: string;
   actorName: string;
   actorAvatarUrl?: string;

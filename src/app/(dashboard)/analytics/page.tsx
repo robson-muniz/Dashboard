@@ -1,40 +1,45 @@
 "use client";
 
+import { BarChart3, DollarSign, Star, Users } from "lucide-react";
 import React, { useState } from "react";
-import { useAnalyticsTimeSeries, useFeatureUsage, useAnalyticsSummary } from "@/features/analytics/hooks";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { MetricCard } from "@/features/dashboard/components/MetricCard";
-import { Select } from "@/components/ui/Select";
-import { SkeletonCard, Skeleton } from "@/components/ui/Skeleton";
-import { formatCurrency, formatNumber, formatPercent } from "@/lib/utils";
-import { Users, DollarSign, BarChart3, Star } from "lucide-react";
 import {
-  ResponsiveContainer,
-  LineChart,
+  CartesianGrid,
   Line,
-  BarChart,
-  Bar,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  CartesianGrid,
-  Tooltip,
 } from "recharts";
+
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Select } from "@/components/ui/Select";
+import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
+import {
+  useAnalyticsSummary,
+  useAnalyticsTimeSeries,
+  useFeatureUsage,
+} from "@/features/analytics/hooks";
+import { MetricCard } from "@/features/dashboard/components/MetricCard";
+import { formatCurrency, formatNumber, formatPercent } from "@/lib/utils";
 
 export default function AnalyticsPage() {
   const [timeRange, setTimeRange] = useState("30");
   const days = parseInt(timeRange, 10);
 
-  const { data: timeseries, isLoading: isTimeseriesLoading } = useAnalyticsTimeSeries(days);
+  const { data: timeseries, isLoading: isTimeseriesLoading } =
+    useAnalyticsTimeSeries(days);
   const { data: featureUsage, isLoading: isFeatureLoading } = useFeatureUsage();
   const { data: summary, isLoading: isSummaryLoading } = useAnalyticsSummary();
 
-  const formattedTimeSeries = timeseries?.map((d) => ({
-    ...d,
-    dateLabel: new Date(d.date).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-    }),
-  })) ?? [];
+  const formattedTimeSeries =
+    timeseries?.map((d) => ({
+      ...d,
+      dateLabel: new Date(d.date).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      }),
+    })) ?? [];
 
   return (
     <div className="space-y-6">
@@ -50,7 +55,7 @@ export default function AnalyticsPage() {
             ]}
             value={timeRange}
             onChange={(e) => setTimeRange(e.target.value)}
-            className="w-40 bg-slate-800 border-slate-700"
+            className="w-40 border-slate-700 bg-slate-800"
           />
         }
       />
@@ -92,15 +97,19 @@ export default function AnalyticsPage() {
       {/* Charts section */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* TimeSeries Chart */}
-        <div className="lg:col-span-2 rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+        <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5 lg:col-span-2">
           <div>
-            <h2 className="text-sm font-semibold text-white">Daily Signups & Active Users</h2>
-            <p className="text-xs text-slate-500 mt-0.5">Timeline overview of platform engagement</p>
+            <h2 className="text-sm font-semibold text-white">
+              Daily Signups & Active Users
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Timeline overview of platform engagement
+            </p>
           </div>
           {isTimeseriesLoading ? (
             <Skeleton className="h-80 w-full rounded-lg" />
           ) : (
-            <div className="h-80 w-full text-slate-300 text-xs">
+            <div className="h-80 w-full text-xs text-slate-300">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={formattedTimeSeries}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
@@ -137,10 +146,14 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Feature Usage Stats */}
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+        <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5">
           <div>
-            <h2 className="text-sm font-semibold text-white">Feature Performance</h2>
-            <p className="text-xs text-slate-500 mt-0.5">Most engaged operational modules</p>
+            <h2 className="text-sm font-semibold text-white">
+              Feature Performance
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Most engaged operational modules
+            </p>
           </div>
           {isFeatureLoading ? (
             <div className="space-y-4">
@@ -156,12 +169,16 @@ export default function AnalyticsPage() {
               {featureUsage?.map((feat) => (
                 <div key={feat.feature} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-300">{feat.feature}</span>
-                    <span className="text-slate-400 font-semibold">{feat.usage}% usage</span>
+                    <span className="font-medium text-slate-300">
+                      {feat.feature}
+                    </span>
+                    <span className="font-semibold text-slate-400">
+                      {feat.usage}% usage
+                    </span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
                     <div
-                      className="h-full bg-indigo-500 rounded-full"
+                      className="h-full rounded-full bg-indigo-500"
                       style={{ width: `${feat.usage}%` }}
                     />
                   </div>

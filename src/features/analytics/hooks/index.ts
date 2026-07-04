@@ -3,8 +3,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useQuery } from "@tanstack/react-query";
-import { analyticsService } from "@/services/analytics.service";
+
 import { queryKeys } from "@/lib/query-client";
+import { analyticsService } from "@/services/analytics.service";
 
 export function useAnalyticsTimeSeries(days: number = 30) {
   return useQuery({

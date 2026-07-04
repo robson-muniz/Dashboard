@@ -1,29 +1,35 @@
 "use client";
 
+import { Plus, Search } from "lucide-react";
 import React, { useState } from "react";
-import { useUsers, useCreateUser, useUpdateUser, useDeleteUser } from "@/features/users/hooks";
-import { UserTable } from "@/features/users/components/UserTable";
-import { UserFormModal } from "@/features/users/components/UserFormModal";
-import { DeleteConfirmDialog } from "@/features/users/components/DeleteConfirmDialog";
+
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { usePagination } from "@/hooks/usePagination";
+import { DeleteConfirmDialog } from "@/features/users/components/DeleteConfirmDialog";
+import { UserFormModal } from "@/features/users/components/UserFormModal";
+import { UserTable } from "@/features/users/components/UserTable";
+import {
+  useCreateUser,
+  useDeleteUser,
+  useUpdateUser,
+  useUsers,
+} from "@/features/users/hooks";
 import { useDebounce } from "@/hooks/useDebounce";
-import { Plus, Search, Filter } from "lucide-react";
-import type { User } from "@/types";
+import { usePagination } from "@/hooks/usePagination";
 import type { CreateUserFormData } from "@/lib/validators";
+import type { User } from "@/types";
 
 export default function UsersPage() {
   const { page, pageSize, goToPage, resetPage } = usePagination();
-  
+
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearch = useDebounce(searchTerm, 300);
-  
+
   const [selectedRole, setSelectedRole] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
-  
+
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [deletingUser, setDeletingUser] = useState<User | null>(null);
@@ -67,7 +73,7 @@ export default function UsersPage() {
       { id: editingUser.id, payload: formData },
       {
         onSuccess: () => setEditingUser(null),
-      }
+      },
     );
   };
 
@@ -96,7 +102,7 @@ export default function UsersPage() {
 
       {/* Filters Bar */}
       <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 max-w-md">
+        <div className="relative max-w-md flex-1">
           <Input
             placeholder="Search by name, email, department..."
             value={searchTerm}
@@ -115,7 +121,7 @@ export default function UsersPage() {
             ]}
             value={selectedRole}
             onChange={handleRoleChange}
-            className="w-36 bg-slate-800 border-slate-700"
+            className="w-36 border-slate-700 bg-slate-800"
           />
           <Select
             options={[
@@ -127,7 +133,7 @@ export default function UsersPage() {
             ]}
             value={selectedStatus}
             onChange={handleStatusChange}
-            className="w-36 bg-slate-800 border-slate-700"
+            className="w-36 border-slate-700 bg-slate-800"
           />
         </div>
       </div>

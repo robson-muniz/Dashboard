@@ -1,14 +1,15 @@
 "use client";
 
-import React from "react";
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createUserSchema, type CreateUserFormData } from "@/lib/validators";
-import { Input } from "@/components/ui/Input";
-import { Select } from "@/components/ui/Select";
+import React from "react";
+import { Controller, useForm } from "react-hook-form";
+
 import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
+import { Select } from "@/components/ui/Select";
 import { DEPARTMENTS, LOCATIONS } from "@/lib/constants";
+import { type CreateUserFormData, createUserSchema } from "@/lib/validators";
 import type { User } from "@/types";
 
 interface UserFormModalProps {
@@ -74,11 +75,7 @@ export function UserFormModal({
           <Button variant="ghost" onClick={handleClose} disabled={isSubmitting}>
             Cancel
           </Button>
-          <Button
-            type="submit"
-            form="user-form"
-            loading={isSubmitting}
-          >
+          <Button type="submit" form="user-form" loading={isSubmitting}>
             {mode === "create" ? "Create User" : "Save Changes"}
           </Button>
         </>

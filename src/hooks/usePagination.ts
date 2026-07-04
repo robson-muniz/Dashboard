@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useCallback, useState } from "react";
+
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 
 interface UsePaginationOptions {

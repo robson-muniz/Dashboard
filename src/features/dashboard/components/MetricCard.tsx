@@ -1,5 +1,6 @@
+import { TrendingDown, TrendingUp } from "lucide-react";
 import React from "react";
-import { TrendingUp, TrendingDown } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 interface MetricCardProps {
@@ -25,11 +26,11 @@ export function MetricCard({
   return (
     <div className="group relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition-all duration-200 hover:border-slate-700 hover:bg-slate-900/80">
       {/* Ambient glow */}
-      <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-indigo-500/5 blur-2xl transition-all duration-300 group-hover:bg-indigo-500/10" />
+      <div className="pointer-events-none absolute -top-8 -right-8 h-24 w-24 rounded-full bg-indigo-500/5 blur-2xl transition-all duration-300 group-hover:bg-indigo-500/10" />
 
       <div className="flex items-start justify-between">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-medium uppercase tracking-wider text-slate-500">
+          <p className="truncate text-xs font-medium tracking-wider text-slate-500 uppercase">
             {title}
           </p>
           <p className="mt-2 text-2xl font-bold text-white tabular-nums">
@@ -48,8 +49,8 @@ export function MetricCard({
             effectiveTrend === "up"
               ? "bg-emerald-500/15 text-emerald-400"
               : effectiveTrend === "down"
-              ? "bg-red-500/15 text-red-400"
-              : "bg-slate-700 text-slate-400"
+                ? "bg-red-500/15 text-red-400"
+                : "bg-slate-700 text-slate-400",
           )}
         >
           {effectiveTrend === "up" ? (

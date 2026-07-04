@@ -8,7 +8,7 @@ export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 2, // 2 minutes
-      gcTime: 1000 * 60 * 10,   // 10 minutes
+      gcTime: 1000 * 60 * 10, // 10 minutes
       retry: 2,
       refetchOnWindowFocus: false,
     },
@@ -34,7 +34,8 @@ export const queryKeys = {
   },
   analytics: {
     all: ["analytics"] as const,
-    timeSeries: (days: number) => [...queryKeys.analytics.all, "timeseries", days] as const,
+    timeSeries: (days: number) =>
+      [...queryKeys.analytics.all, "timeseries", days] as const,
     featureUsage: () => [...queryKeys.analytics.all, "features"] as const,
     summary: () => [...queryKeys.analytics.all, "summary"] as const,
   },

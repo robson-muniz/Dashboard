@@ -1,5 +1,6 @@
-import { cn } from "@/lib/utils";
-import { getInitials } from "@/lib/utils";
+import Image from "next/image";
+
+import { cn, getInitials } from "@/lib/utils";
 
 interface AvatarProps {
   name: string;
@@ -36,10 +37,16 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
 
   if (src) {
     return (
-      <img
+      <Image
         src={src}
         alt={name}
-        className={cn("rounded-full object-cover", sizeClasses[size], className)}
+        width={40}
+        height={40}
+        className={cn(
+          "rounded-full object-cover",
+          sizeClasses[size],
+          className,
+        )}
       />
     );
   }
@@ -50,7 +57,7 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
         "inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-semibold text-white",
         gradient,
         sizeClasses[size],
-        className
+        className,
       )}
       aria-label={name}
     >

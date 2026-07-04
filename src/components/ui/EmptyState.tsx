@@ -1,5 +1,6 @@
-import React from "react";
 import { InboxIcon } from "lucide-react";
+import React from "react";
+
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
@@ -21,7 +22,7 @@ export function EmptyState({
     <div
       className={cn(
         "flex flex-col items-center justify-center gap-4 rounded-xl py-16 text-center",
-        className
+        className,
       )}
     >
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-800 text-slate-400">

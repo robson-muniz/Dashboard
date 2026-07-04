@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
 import { useAuthStore } from "@/store/auth.store";
 
 export default function AuthLayout({
@@ -29,7 +30,7 @@ export default function AuthLayout({
       />
       {/* Ambient glow */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
+        <div className="absolute top-1/4 -left-40 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
         <div className="absolute -right-40 bottom-1/4 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
       </div>
       <div className="relative z-10 w-full max-w-md">{children}</div>

@@ -13,7 +13,11 @@ function simulateDelay(): Promise<void> {
 
 function maybeThrow(endpoint: string): void {
   if (Math.random() < ERROR_RATE) {
-    throw new ApiClientError(`Simulated network error on ${endpoint}`, "NETWORK_ERROR", 500);
+    throw new ApiClientError(
+      `Simulated network error on ${endpoint}`,
+      "NETWORK_ERROR",
+      500,
+    );
   }
 }
 
@@ -21,7 +25,7 @@ export class ApiClientError extends Error {
   constructor(
     message: string,
     public readonly code: string,
-    public readonly status: number
+    public readonly status: number,
   ) {
     super(message);
     this.name = "ApiClientError";
@@ -36,7 +40,7 @@ export async function apiGet<T>(endpoint: string): Promise<T> {
 
 export async function apiPost<TBody, TResponse>(
   endpoint: string,
-  _body: TBody
+  _body: TBody,
 ): Promise<TResponse> {
   await simulateDelay();
   maybeThrow(endpoint);
@@ -45,7 +49,7 @@ export async function apiPost<TBody, TResponse>(
 
 export async function apiPatch<TBody, TResponse>(
   endpoint: string,
-  _body: TBody
+  _body: TBody,
 ): Promise<TResponse> {
   await simulateDelay();
   maybeThrow(endpoint);

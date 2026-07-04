@@ -1,16 +1,17 @@
 "use client";
 
+import { Bell, LogOut, Moon, ShieldAlert, Sun, User } from "lucide-react";
 import React, { useState } from "react";
-import { useAuthStore } from "@/store/auth.store";
-import { useUIStore } from "@/store/ui.store";
+import { toast } from "sonner";
+
 import { PageHeader } from "@/components/layout/PageHeader";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Badge } from "@/components/ui/Badge";
 import { DEPARTMENTS, LOCATIONS } from "@/lib/constants";
-import { toast } from "sonner";
-import { Sun, Moon, LogOut, ShieldAlert, User, Bell } from "lucide-react";
+import { useAuthStore } from "@/store/auth.store";
+import { useUIStore } from "@/store/ui.store";
 
 export default function SettingsPage() {
   const { user, logout } = useAuthStore();
@@ -43,10 +44,10 @@ export default function SettingsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Profile Card & Local Store configuration */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="space-y-6 lg:col-span-2">
           {/* Profile Form */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
               <User className="h-4.5 w-4.5 text-indigo-400" />
               Administrative Profile
             </h2>
@@ -91,14 +92,14 @@ export default function SettingsPage() {
           </div>
 
           {/* Preferences and Notifications */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
               <Bell className="h-4.5 w-4.5 text-indigo-400" />
               Email & Alerts Configurations
             </h2>
             <form onSubmit={handlePrefSave} className="space-y-4">
               <div className="space-y-3">
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-3">
                   <input
                     type="checkbox"
                     checked={emailNotif}
@@ -106,12 +107,16 @@ export default function SettingsPage() {
                     className="rounded border-slate-700 bg-slate-800 text-indigo-600 focus:ring-indigo-500/20"
                   />
                   <div>
-                    <p className="text-sm text-slate-300 font-medium">Weekly Performance Digest</p>
-                    <p className="text-xs text-slate-500">Receive operational reports every Monday morning.</p>
+                    <p className="text-sm font-medium text-slate-300">
+                      Weekly Performance Digest
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Receive operational reports every Monday morning.
+                    </p>
                   </div>
                 </label>
 
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-3">
                   <input
                     type="checkbox"
                     checked={sysAlert}
@@ -119,8 +124,13 @@ export default function SettingsPage() {
                     className="rounded border-slate-700 bg-slate-800 text-indigo-600 focus:ring-indigo-500/20"
                   />
                   <div>
-                    <p className="text-sm text-slate-300 font-medium">Critical Security Alerts</p>
-                    <p className="text-xs text-slate-500">Get notified immediately on unauthorized token access attempts.</p>
+                    <p className="text-sm font-medium text-slate-300">
+                      Critical Security Alerts
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Get notified immediately on unauthorized token access
+                      attempts.
+                    </p>
                   </div>
                 </label>
               </div>
@@ -136,9 +146,13 @@ export default function SettingsPage() {
         {/* System Details & Shell Customization */}
         <div className="space-y-6">
           {/* General Theme settings */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-white">Visual Customization</h2>
-            <p className="text-xs text-slate-500">Adjust the visual parameters of your administration panel.</p>
+          <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <h2 className="text-sm font-semibold text-white">
+              Visual Customization
+            </h2>
+            <p className="text-xs text-slate-500">
+              Adjust the visual parameters of your administration panel.
+            </p>
             <div className="flex flex-col gap-2">
               <button
                 onClick={() => {
@@ -148,7 +162,7 @@ export default function SettingsPage() {
                 className={`flex items-center justify-between rounded-lg border px-4 py-2.5 text-sm transition-all ${
                   theme === "light"
                     ? "border-indigo-500 bg-indigo-500/10 text-indigo-400"
-                    : "border-slate-800 hover:border-slate-700 hover:bg-slate-800/40 text-slate-400"
+                    : "border-slate-800 text-slate-400 hover:border-slate-700 hover:bg-slate-800/40"
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -164,7 +178,7 @@ export default function SettingsPage() {
                 className={`flex items-center justify-between rounded-lg border px-4 py-2.5 text-sm transition-all ${
                   theme === "dark"
                     ? "border-indigo-500 bg-indigo-500/10 text-indigo-400"
-                    : "border-slate-800 hover:border-slate-700 hover:bg-slate-800/40 text-slate-400"
+                    : "border-slate-800 text-slate-400 hover:border-slate-700 hover:bg-slate-800/40"
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -176,12 +190,15 @@ export default function SettingsPage() {
           </div>
 
           {/* Danger Zone */}
-          <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-red-400 flex items-center gap-2">
+          <div className="space-y-4 rounded-xl border border-red-500/20 bg-red-500/5 p-6">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-red-400">
               <ShieldAlert className="h-4.5 w-4.5 text-red-400" />
               Danger Zone
             </h2>
-            <p className="text-xs text-slate-500">Terminate current workspace session tokens and log out of the console.</p>
+            <p className="text-xs text-slate-500">
+              Terminate current workspace session tokens and log out of the
+              console.
+            </p>
             <Button
               variant="danger"
               className="w-full justify-start text-left"

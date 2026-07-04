@@ -1,0 +1,18 @@
+# Build output & generated files
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Lockfiles (managed by the package manager)
+package-lock.json
+
+# Editor / tooling
+.idea/
+
+# Assets that Prettier shouldn't touch
+public/

@@ -1,7 +1,9 @@
 import * as React from "react";
+
 import { cn } from "@/lib/utils";
 
-type BadgeVariant = "default" | "success" | "warning" | "danger" | "info" | "neutral";
+type BadgeVariant =
+  "default" | "success" | "warning" | "danger" | "info" | "neutral";
 
 interface BadgeProps {
   variant?: BadgeVariant;
@@ -28,13 +30,18 @@ const dotColors: Record<BadgeVariant, string> = {
   neutral: "bg-slate-400",
 };
 
-export function Badge({ variant = "default", children, className, dot }: BadgeProps) {
+export function Badge({
+  variant = "default",
+  children,
+  className,
+  dot,
+}: BadgeProps) {
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset",
         variantClasses[variant],
-        className
+        className,
       )}
     >
       {dot && (

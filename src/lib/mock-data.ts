@@ -5,27 +5,82 @@
 import type { User } from "@/types";
 
 const DEPARTMENTS = [
-  "Engineering", "Product", "Design", "Marketing",
-  "Sales", "Finance", "HR", "Operations", "Legal", "Customer Success",
+  "Engineering",
+  "Product",
+  "Design",
+  "Marketing",
+  "Sales",
+  "Finance",
+  "HR",
+  "Operations",
+  "Legal",
+  "Customer Success",
 ];
 
 const LOCATIONS = [
-  "New York, NY", "San Francisco, CA", "Austin, TX", "London, UK",
-  "Berlin, DE", "Toronto, CA", "Remote", "Seattle, WA", "Chicago, IL", "Boston, MA",
+  "New York, NY",
+  "San Francisco, CA",
+  "Austin, TX",
+  "London, UK",
+  "Berlin, DE",
+  "Toronto, CA",
+  "Remote",
+  "Seattle, WA",
+  "Chicago, IL",
+  "Boston, MA",
 ];
 
 const ROLES: User["role"][] = ["admin", "editor", "viewer"];
-const STATUSES: User["status"][] = ["active", "active", "active", "inactive", "pending", "suspended"];
+const STATUSES: User["status"][] = [
+  "active",
+  "active",
+  "active",
+  "inactive",
+  "pending",
+  "suspended",
+];
 
 const NAMES = [
-  "Alice Johnson", "Bob Martinez", "Carol White", "David Kim", "Emma Davis",
-  "Frank Thompson", "Grace Lee", "Henry Brown", "Isla Wilson", "James Taylor",
-  "Karen Anderson", "Liam Jackson", "Mia Harris", "Noah Martin", "Olivia Garcia",
-  "Peter Rodriguez", "Quinn Lewis", "Rachel Walker", "Sam Hall", "Tina Allen",
-  "Uma Scott", "Victor Young", "Wendy King", "Xavier Wright", "Yara Lopez",
-  "Zane Hill", "Aiden Adams", "Bella Nelson", "Carlos Carter", "Diana Mitchell",
-  "Ethan Perez", "Fiona Roberts", "George Turner", "Hannah Phillips", "Ian Campbell",
-  "Julia Parker", "Kevin Evans", "Laura Edwards", "Mark Collins", "Nora Stewart",
+  "Alice Johnson",
+  "Bob Martinez",
+  "Carol White",
+  "David Kim",
+  "Emma Davis",
+  "Frank Thompson",
+  "Grace Lee",
+  "Henry Brown",
+  "Isla Wilson",
+  "James Taylor",
+  "Karen Anderson",
+  "Liam Jackson",
+  "Mia Harris",
+  "Noah Martin",
+  "Olivia Garcia",
+  "Peter Rodriguez",
+  "Quinn Lewis",
+  "Rachel Walker",
+  "Sam Hall",
+  "Tina Allen",
+  "Uma Scott",
+  "Victor Young",
+  "Wendy King",
+  "Xavier Wright",
+  "Yara Lopez",
+  "Zane Hill",
+  "Aiden Adams",
+  "Bella Nelson",
+  "Carlos Carter",
+  "Diana Mitchell",
+  "Ethan Perez",
+  "Fiona Roberts",
+  "George Turner",
+  "Hannah Phillips",
+  "Ian Campbell",
+  "Julia Parker",
+  "Kevin Evans",
+  "Laura Edwards",
+  "Mark Collins",
+  "Nora Stewart",
 ];
 
 function deterministicRandom(seed: number, max: number): number {
@@ -58,4 +113,6 @@ function generateUser(index: number): User {
   };
 }
 
-export const MOCK_USERS: User[] = Array.from({ length: 40 }, (_, i) => generateUser(i));
+export const MOCK_USERS: User[] = Array.from({ length: 40 }, (_, i) =>
+  generateUser(i),
+);

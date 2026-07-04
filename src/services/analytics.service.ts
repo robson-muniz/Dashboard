@@ -2,8 +2,13 @@
 // Analytics Service — charts data and summary stats
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type {
+  AnalyticsDataPoint,
+  AnalyticsSummary,
+  FeatureUsageItem,
+} from "@/types";
+
 import { apiGet } from "./api-client";
-import type { AnalyticsDataPoint, AnalyticsSummary, FeatureUsageItem } from "@/types";
 
 function generateTimeSeriesData(days: number): AnalyticsDataPoint[] {
   const result: AnalyticsDataPoint[] = [];
@@ -15,11 +20,14 @@ function generateTimeSeriesData(days: number): AnalyticsDataPoint[] {
     const date = new Date();
     date.setDate(date.getDate() - i);
     const seed = (days - i + 1) * 7;
-    const noise = (n: number) => (Math.sin(seed * n) * 0.5 + 0.5);
+    const noise = (n: number) => Math.sin(seed * n) * 0.5 + 0.5;
 
     baseSignups = Math.max(5, baseSignups + Math.round((noise(1) - 0.4) * 8));
     baseActive = Math.max(100, baseActive + Math.round((noise(2) - 0.45) * 20));
-    baseRevenue = Math.max(800, baseRevenue + Math.round((noise(3) - 0.42) * 300));
+    baseRevenue = Math.max(
+      800,
+      baseRevenue + Math.round((noise(3) - 0.42) * 300),
+    );
 
     result.push({
       date: date.toISOString().split("T")[0],

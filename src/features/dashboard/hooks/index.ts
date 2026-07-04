@@ -3,8 +3,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useQuery } from "@tanstack/react-query";
-import { dashboardService } from "@/services/dashboard.service";
+
 import { queryKeys } from "@/lib/query-client";
+import { dashboardService } from "@/services/dashboard.service";
 
 export function useDashboardMetrics() {
   return useQuery({

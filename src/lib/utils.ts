@@ -2,7 +2,7 @@
 // Utility helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 /** Merge Tailwind classes safely */
@@ -71,7 +71,7 @@ export function getInitials(name: string): string {
 /** Debounce a function */
 export function debounce<T extends (...args: unknown[]) => unknown>(
   fn: T,
-  ms: number
+  ms: number,
 ): (...args: Parameters<T>) => void {
   let timer: ReturnType<typeof setTimeout>;
   return (...args: Parameters<T>) => {

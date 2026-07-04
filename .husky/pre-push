@@ -1,0 +1,4 @@
+# Validate the whole repository before code leaves the machine.
+# Mirrors the CI gate so broken pushes are caught locally first.
+# Build is intentionally left to CI to keep pushes fast.
+npm run check

@@ -1,9 +1,10 @@
 "use client";
 
-import { Modal } from "@/components/ui/Modal";
-import { Button } from "@/components/ui/Button";
-import { Avatar } from "@/components/ui/Avatar";
 import { AlertTriangle } from "lucide-react";
+
+import { Avatar } from "@/components/ui/Avatar";
+import { Button } from "@/components/ui/Button";
+import { Modal } from "@/components/ui/Modal";
 import type { User } from "@/types";
 
 interface DeleteConfirmDialogProps {

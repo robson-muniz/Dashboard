@@ -1,11 +1,11 @@
 "use client";
 
 import { Bell, Menu, Search } from "lucide-react";
-import { useUIStore } from "@/store/ui.store";
-import { useAuthStore } from "@/store/auth.store";
+
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
+import { useAuthStore } from "@/store/auth.store";
+import { useUIStore } from "@/store/ui.store";
 
 export function Topbar() {
   const { toggleSidebar } = useUIStore();
@@ -17,7 +17,7 @@ export function Topbar() {
       <div className="flex items-center gap-3">
         <button
           onClick={toggleSidebar}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors lg:hidden"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-white lg:hidden"
           aria-label="Toggle sidebar"
         >
           <Menu className="h-4 w-4" />
@@ -29,7 +29,7 @@ export function Topbar() {
           <input
             type="text"
             placeholder="Search..."
-            className="w-40 bg-transparent text-sm text-slate-300 placeholder:text-slate-500 focus:outline-none focus:w-56 transition-all duration-200"
+            className="w-40 bg-transparent text-sm text-slate-300 transition-all duration-200 placeholder:text-slate-500 focus:w-56 focus:outline-none"
           />
           <kbd className="hidden rounded border border-slate-600 px-1.5 text-[10px] text-slate-500 sm:inline">
             ⌘K
@@ -44,7 +44,7 @@ export function Topbar() {
           <Button variant="ghost" size="icon" aria-label="Notifications">
             <Bell className="h-4 w-4" />
           </Button>
-          <span className="absolute right-1.5 top-1.5 flex h-2 w-2">
+          <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-500" />
           </span>
@@ -58,8 +58,12 @@ export function Topbar() {
           <div className="flex items-center gap-2.5">
             <Avatar name={user.name} size="sm" />
             <div className="hidden flex-col sm:flex">
-              <span className="text-xs font-medium text-white">{user.name}</span>
-              <span className="text-[10px] text-slate-400 capitalize">{user.role}</span>
+              <span className="text-xs font-medium text-white">
+                {user.name}
+              </span>
+              <span className="text-[10px] text-slate-400 capitalize">
+                {user.role}
+              </span>
             </div>
           </div>
         )}

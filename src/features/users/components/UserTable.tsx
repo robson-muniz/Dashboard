@@ -1,25 +1,29 @@
 "use client";
 
+import { Eye, MoreHorizontal, Pencil, Trash2, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
-import {
-  Table,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@/components/ui/Table";
-import { Badge } from "@/components/ui/Badge";
+
 import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SkeletonTableRow } from "@/components/ui/Skeleton";
-import { formatDate } from "@/lib/utils";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@/components/ui/Table";
 import { ROLES_LABELS, STATUS_LABELS } from "@/lib/constants";
+import { formatDate } from "@/lib/utils";
 import type { User, UserStatus } from "@/types";
-import { MoreHorizontal, Pencil, Trash2, Eye, Users } from "lucide-react";
-import { useRouter } from "next/navigation";
 
-const STATUS_VARIANT: Record<UserStatus, "success" | "neutral" | "warning" | "danger"> = {
+const STATUS_VARIANT: Record<
+  UserStatus,
+  "success" | "neutral" | "warning" | "danger"
+> = {
   active: "success",
   inactive: "neutral",
   pending: "warning",
@@ -106,14 +110,21 @@ export function UserTable({
                 </TableCell>
 
                 {/* Department */}
-                <TableCell className="text-slate-400">{user.department}</TableCell>
+                <TableCell className="text-slate-400">
+                  {user.department}
+                </TableCell>
 
                 {/* Joined */}
-                <TableCell className="text-slate-400">{formatDate(user.createdAt)}</TableCell>
+                <TableCell className="text-slate-400">
+                  {formatDate(user.createdAt)}
+                </TableCell>
 
                 {/* Actions */}
                 <TableCell>
-                  <div className="relative flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                  <div
+                    className="relative flex items-center gap-1"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <Button
                       variant="ghost"
                       size="icon"
@@ -141,6 +152,62 @@ export function UserTable({
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
+                    <div className="relative">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOpenMenuId(
+                            openMenuId === user.id ? null : user.id,
+                          );
+                        }}
+                        aria-label="More actions"
+                        className="h-7 w-7"
+                      >
+                        <MoreHorizontal className="h-3.5 w-3.5" />
+                      </Button>
+                      {openMenuId === user.id && (
+                        <div
+                          className="absolute top-8 right-0 z-10 min-w-[8rem] rounded-lg border border-slate-700 bg-slate-900 p-1 shadow-lg"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              router.push(`/users/${user.id}`);
+                              setOpenMenuId(null);
+                            }}
+                            className="flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm text-slate-300 hover:bg-slate-800"
+                          >
+                            View
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onEdit(user);
+                              setOpenMenuId(null);
+                            }}
+                            className="flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm text-slate-300 hover:bg-slate-800"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onDelete(user);
+                              setOpenMenuId(null);
+                            }}
+                            className="flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm text-red-400 hover:bg-red-500/10"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </TableCell>
               </TableRow>
@@ -152,7 +219,8 @@ export function UserTable({
       {!loading && total > 0 && (
         <div className="flex items-center justify-between text-sm text-slate-400">
           <span>
-            Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total} users
+            Showing {(page - 1) * pageSize + 1}–
+            {Math.min(page * pageSize, total)} of {total} users
           </span>
           <div className="flex items-center gap-1">
             <Button

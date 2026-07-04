@@ -4,6 +4,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+
 import type { Theme } from "@/types";
 
 interface UIState {
@@ -38,6 +39,6 @@ export const useUIStore = create<UIStore>()(
         theme: state.theme,
         sidebarOpen: state.sidebarOpen,
       }),
-    }
-  )
+    },
+  ),
 );
